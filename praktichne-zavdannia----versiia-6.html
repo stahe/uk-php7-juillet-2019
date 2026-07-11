@@ -1,0 +1,1783 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Вступ до PHP7 на прикладах">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/uk-php7-juillet-2019/praktichne-zavdannia----versiia-6.html">
+      
+      
+        <link rel="prev" href="praktichne-zavdannia----versiia-5.html">
+      
+      
+        <link rel="next" href="praktichne-zavdannia----versiia-7.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>14. Практичне завдання — версія 6 - Вступ до PHP7 на прикладах</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Вступ до PHP7 на прикладах";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14-6" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Вступ до PHP7 на прикладах" class="md-header__button md-logo" aria-label="Вступ до PHP7 на прикладах" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Вступ до PHP7 на прикладах
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              14. Практичне завдання — версія 6
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Перейти в темний режим"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Перейти в темний режим" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Перейти в світлий режим"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Перейти в світлий режим" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/uk-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Вступ до PHP7 на прикладах" class="md-nav__button md-logo" aria-label="Вступ до PHP7 на прикладах" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Вступ до PHP7 на прикладах
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/uk-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ласкаво просимо
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vstup-do-movi-php-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Вступ до мови PHP 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nalashtuvannia-robochogo-seredovishcha.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Налаштування робочого середовища
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="osnovi-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Основи PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----varianti-1-i-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Практичне завдання — варіанти 1 і 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klasi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Класи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interfeisi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Інтерфейси
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="viniatki-ta-pomilki.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Винятки та помилки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia---versiia-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Практичне завдання – версія 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="treiti.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Трейти
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bagatosharovi-dodatki.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Багатошарові додатки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----versiia-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Практичне завдання — версія 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vikoristannia-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Використання SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----versiia-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Практичне завдання — версія 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Практичне завдання — версія 6
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="praktichne-zavdannia----versiia-6.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Практичне завдання — версія 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#141-sgbd-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1. Встановлення SGBD та PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142-pdo-sgbd-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2. Активація розширення PDO для SGBD та PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143-postgresql-pgadmin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3. Управління PostgreSQL за допомогою інструменту [pgAdmin]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-tbtranches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4. Заповнення таблиці [tbtranches]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5. Розрахунок податку
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146-codeception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6. Тестування [Codeception]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.6. Тестування [Codeception]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1461-dao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6.1. Тест шару [dao]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1462-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6.2. Тестування шару [métier]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----versiia-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Практичне завдання — версія 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="merezhevi-funktsiyi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Мережеві функції
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="veb-servisi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Веб-сервіси
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----versiia-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Практичне завдання — версія 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----versiia-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Практичне завдання — версія 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----versiia-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Практичне завдання — версія 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="obrobka-dokumentiv-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Обробка документів XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia---versiia-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Практичне завдання – версія 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----versiia-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Практичне завдання — версія 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktichne-zavdannia----versiia-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Практичне завдання — версія 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc42690351" name="toc42690351" class="odt-bookmark-anchor"></span>
+<span id="toc42690737" name="toc42690737" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc822363439697744" name="refheadingtoc822363439697744" class="odt-bookmark-anchor"></span>
+<span id="toc42689965" name="toc42689965" class="odt-bookmark-anchor"></span></p>
+<h1 id="14-6">14. <span style="color: #365f91">Практичне завдання — версія 6</span></h1>
+<p><img src="images/100000000000033900000176F745DD56.png" width="289" height="131" style="width:7.639cm;height:3.463cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000033900000176F745DD56.png" /></p>
+<p>Ми щойно реалізували таку багаторівневу структуру:</p>
+<p><img src="images/10000000000006AB0000019213DCB83F.png" width="512" height="121" style="width:13.55cm;height:3.193cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006AB0000019213DCB83F.png" /></p>
+<p>SGBD, що використовувався в прикладах, був MySQL. У розділі <a href="praktichne-zavdannia----versiia-5.html#architecture"><u><span style="color: #0563c1">«Посилання»</span></u></a> ми зауважили, що ніщо в класі, який реалізує рівень <strong>[dao],</strong> не вказувало на те, що використовується саме SGBD. Саме це ми й перевіримо зараз, використовуючи інший SGBD, а саме SGBD та PostgreSQL. Архітектура шарів стає такою:</p>
+<p><img src="images/10000000000006CE0000018D52E71EDC.png" width="523" height="119" style="width:13.831cm;height:3.15cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006CE0000018D52E71EDC.png" /></p>
+<p><span id="refheadingtoc822383439697744" name="refheadingtoc822383439697744" class="odt-bookmark-anchor"></span>
+<span id="toc42689966" name="toc42689966" class="odt-bookmark-anchor"></span>
+<span id="toc42690352" name="toc42690352" class="odt-bookmark-anchor"></span>
+<span id="toc42690738" name="toc42690738" class="odt-bookmark-anchor"></span>
+<span id="installationdu" name="installationdu" class="odt-bookmark-anchor"></span></p>
+<h2 id="141-sgbd-postgresql">14.1. <span style="color: #4f81bd">Встановлення SGBD та PostgreSQL</span></h2>
+<p>Дистрибутиви SGBD та PostgreSQL доступні на URL та <strong>[https://www.postgresql.org/download/]</strong> (травень 2019 року). Ми покажемо встановлення версії для 64-бітної Windows:</p>
+<p><img src="images/1000000000000769000001BF973D6CB8.png" width="569" height="134" style="width:15.062cm;height:3.551cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000769000001BF973D6CB8.png" /></p>
+<p><img src="images/10000000000009120000010F66A7F239.png" width="697" height="81" style="width:18.433cm;height:2.15cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000009120000010F66A7F239.png" /></p>
+<ul>
+  <li>у <b>[1-4] </b>завантажується інсталятор з SGBD;
+  </li>
+</ul>
+
+<p>Запускаємо завантажений інсталятор:</p>
+<p><img src="images/10000000000007D40000032285ACD5D7.png" width="601" height="241" style="width:15.91cm;height:6.369cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007D40000032285ACD5D7.png" /></p>
+<ul>
+  <li>у <b>[6] </b>вкажіть папку для встановлення;
+  </li>
+</ul>
+
+<p><img src="images/10000000000007D00000030C5349EB67.png" width="600" height="234" style="width:15.88cm;height:6.189cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007D00000030C5349EB67.png" /></p>
+<ul>
+  <li>у <b>[8] </b>опція <b>[Stack Builder] </b>для наших цілей не потрібна;
+  </li>
+  <li>у <b>[10] </b>залиште значення, яке вам буде запропоновано;
+  </li>
+</ul>
+
+<p><img src="images/10000000000007D30000032A461AD3B1.png" width="601" height="243" style="width:15.9cm;height:6.429cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007D30000032A461AD3B1.png" /></p>
+<ul>
+  <li>у <b>[12-13] </b>ми вказали тут пароль <b>[root]</b>. Це буде пароль адміністратора SGBD, який називається <b>[postgres]</b>. PostgreSQL також називають суперкористувачем;
+  </li>
+  <li>у полі <b>[15] </b>залиште значення за замовчуванням: це порт прослуховування SGBD;
+  </li>
+</ul>
+
+<p><img src="images/10000000000007DB00000329DCE6E296.png" width="603" height="243" style="width:15.96cm;height:6.421cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007DB00000329DCE6E296.png" /></p>
+<ul>
+  <li>у полі <b>[17] </b>залиште значення за замовчуванням;
+  </li>
+  <li>у <b>[19] </b>— підсумок конфігурації інсталяції;
+  </li>
+</ul>
+
+<p><img src="images/10000000000007DA0000031222A77818.png" width="603" height="236" style="width:15.953cm;height:6.241cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007DA0000031222A77818.png" /></p>
+<p><img src="images/10000000000006840000033F938D03A7.png" width="584" height="291" style="width:15.452cm;height:7.699cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006840000033F938D03A7.png" /></p>
+<p>У Windows служба SGBD PostgreSQL встановлюється як служба Windows, що запускається автоматично. У більшості випадків це небажано. Ми змінимо цю конфігурацію. Введіть <strong>[services]</strong> у рядку пошуку Windows <strong>[24-26]</strong>:</p>
+<p><img src="images/1000000000000772000002F0F6A10596.png" width="572" height="226" style="width:15.131cm;height:5.973cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000772000002F0F6A10596.png" /></p>
+<ul>
+  <li>на <b>[29]</b>. Ми бачимо, що служба SGBD PostgreSQL працює в автоматичному режимі. Змінимо це, відкривши властивості служби <b>[30]</b>:
+  </li>
+</ul>
+
+<p><img src="images/10000000000007A3000003000B13CB94.png" width="587" height="231" style="width:15.52cm;height:6.1cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007A3000003000B13CB94.png" /></p>
+<ul>
+  <li>у <b>[31-32] </b>встановіть запуск у ручному режимі;
+  </li>
+  <li>у <b>[33] </b>зупиніть службу;
+  </li>
+</ul>
+
+<p>Коли ви захочете запустити SGBD вручну, поверніться до програми <strong>[services]</strong>, клацніть правою кнопкою миші на службі <strong>[postgresql]</strong> (34) і запустіть її (35).</p>
+<p><span id="toc42690353" name="toc42690353" class="odt-bookmark-anchor"></span>
+<span id="toc42690739" name="toc42690739" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc900763955410047" name="refheadingtoc900763955410047" class="odt-bookmark-anchor"></span>
+<span id="toc42689967" name="toc42689967" class="odt-bookmark-anchor"></span></p>
+<h2 id="142-pdo-sgbd-postgresql">14.2. <span style="color: #4f81bd">Активація розширення PDO для SGBD та PostgreSQL</span></h2>
+<p>Ми змінимо файл <strong>[php.ini],</strong> який налаштовує PHP (див. параграф <a href="osnovi-php.html#configurationdephp"><u><span style="color: #0563c1">«посилання»</span></u></a>):</p>
+<p><img src="images/10000000000007A40000042DC1FB1A3C.png" width="587" height="321" style="width:15.529cm;height:8.483cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007A40000042DC1FB1A3C.png" /></p>
+<ul>
+  <li>на <b>[2]</b>, переконайтеся, що розширення PDO для PostgreSQL увімкнено. Після цього збережіть зміни та перезапустіть Laragon, щоб переконатися, що зміни будуть застосовані. Потім перевірте налаштування PHP безпосередньо в Laragon <b>[3-5]</b>.
+  </li>
+</ul>
+
+<p><span id="toc42690354" name="toc42690354" class="odt-bookmark-anchor"></span>
+<span id="toc42690740" name="toc42690740" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc900783955410047" name="refheadingtoc900783955410047" class="odt-bookmark-anchor"></span>
+<span id="toc42689968" name="toc42689968" class="odt-bookmark-anchor"></span></p>
+<h2 id="143-postgresql-pgadmin">14.3. <span style="color: #4f81bd"><strong>Управління PostgreSQL за допомогою інструменту</strong> [pgAdmin]</span></h2>
+<p>Запустіть службу Windows для SGBD PostgreSQL (див. параграф <a href="#installationdu"><u><span style="color: #0563c1">«Посилання»</span></u></a>). Потім, так само, як ви запускали інструмент <strong>[services]</strong>, запустіть утиліту <strong>[pgadmin],</strong> яка дозволяє адмініструвати SGBD, PostgreSQL та <strong>[1-3]</strong>:</p>
+<p><img src="images/10000000000006600000035818B2CB82.png" width="489" height="257" style="width:12.95cm;height:6.789cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006600000035818B2CB82.png" /></p>
+<p>Можливо, в якийсь момент вас попросять ввести пароль суперкористувача. Він називається <strong>[postgres]</strong>. Ви встановили цей пароль під час інсталяції SGBD. У цьому документі ми вказали пароль <strong>[root]</strong> для суперкористувача під час інсталяції.</p>
+<ul>
+  <li><b>[4]</b>, <b>[pgAdmin] </b>— це веб-додаток;
+  </li>
+  <li>у <b>[5] </b>— список серверів PostgreSQL, виявлених <b>[pgAdmin]</b>, тут — 1;
+  </li>
+  <li>у <b>[6] </b>— сервер PostgreSQL, який ми запустили;
+  </li>
+  <li>у <b>[7] </b>— бази даних SGBD, тут 1;
+  </li>
+  <li>у <b>[8] </b>база <b>[postgresql] </b>управляється суперкористувачем <b>[postgres]</b>;
+  </li>
+</ul>
+
+<p>Спочатку створимо користувача <strong>[admimpots]</strong> з паролем <strong>[mdpimpots]</strong>:</p>
+<p><img src="images/10000000000007C30000016064A704A0.png" width="596" height="105" style="width:15.769cm;height:2.79cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007C30000016064A704A0.png" /></p>
+<p><img src="images/10000000000006B7000002C2C2023F5E.png" width="516" height="212" style="width:13.64cm;height:5.6cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006B7000002C2C2023F5E.png" /></p>
+<ul>
+  <li>у <b>[17] </b>ми вказали <b>[mdpimpots]</b>;
+  </li>
+</ul>
+
+<p><img src="images/1000000000000718000002119833D399.png" width="545" height="159" style="width:14.409cm;height:4.202cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000718000002119833D399.png" /></p>
+<ul>
+  <li>у <b>[21] </b>— код SQL, який інструмент <b>[pgAdmin]</b> передасть до SGBD PostgreSQL. Це один із способів вивчити мову SQL, що належить PostgreSQL;
+  </li>
+  <li>у <b>[22]</b>, після підтвердження майстром <b>[Save]</b>, було створено користувача <b>[admimpots]</b>;
+  </li>
+</ul>
+
+<p>Тепер створюємо базу даних <strong>[dbimpots-2019]</strong>:</p>
+<p><img src="images/10000000000006DB0000018BF44756B9.png" width="526" height="118" style="width:13.929cm;height:3.129cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006DB0000018BF44756B9.png" /></p>
+<p>Клацаємо правою кнопкою миші на <strong>[23]</strong>, а потім на <strong>[24-25],</strong> щоб створити нову базу даних. На вкладці <strong>[26]</strong> задаємо ім’я бази даних <strong>[27]</strong> та її власника <strong>[admimpots] [28]</strong>.</p>
+<p><img src="images/100000000000066D00000277A309E941.png" width="494" height="189" style="width:13.062cm;height:5.001cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000066D00000277A309E941.png" /></p>
+<ul>
+  <li>у <b>[30] </b>— код створення бази SQL;
+  </li>
+  <li>в <b>[31]</b>, після перевірки майстром <b>[Save] </b>створюється база даних <b>[dbimpots-2019]</b>;
+  </li>
+</ul>
+
+<p>Тепер ми створимо таблицю <strong>[tbtranches]</strong> зі стовпцями <strong>[id, limites, coeffr, coeffn]</strong>. Особливістю PostgreSQL є те, що імена стовпців чутливі до регістру (великі/малі літери), чого зазвичай не спостерігається в інших SGBD. Так, у випадку з MySQL команда <strong>[select limites, coeffR, coeffN from tbtranches]</strong> працюватиме, навіть якщо фактичні стовпці таблиці <strong>[tbtranches]</strong> мають назви <strong>[LIMITES, COEFFR, COEFFN]</strong>. У випадку з PostgreSQL команда SQL не працюватиме. Тоді можна було б написати <strong>[select LIMITES, COEFFR, COEFFN from tbtranches]</strong>, але це все одно не спрацює, оскільки PostgreSQL виконає команду <strong>[select limites, coeffr, coeffn from tbtranches]</strong>: за замовчуванням він перетворює імена стовпців на малі літери. Щоб цього уникнути, потрібно написати: <strong>[select &quot;LIMITES&quot;, &quot;COEFFR&quot;, &quot;COEFFN&quot; from tbtranches]</strong>, тобто імена стовпців слід взяти в лапки. З цих причин ми будемо надавати стовпцям імена малими літерами. Імена об’єктів бази даних можуть бути джерелом несумісності між SGBD, оскільки деякі імена є зарезервованими словами в одних SGBD, а в інших — ні.</p>
+<p>Створюємо таблицю <strong>[tbtranches]</strong>:</p>
+<p><img src="images/100000000000079A0000048B433655B5.png" width="584" height="349" style="width:15.452cm;height:9.23cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000079A0000048B433655B5.png" /></p>
+<ul>
+  <li>використовуйте кнопку <b>[40] </b>для створення стовпців;
+  </li>
+</ul>
+
+<p><img src="images/100000000000057D000002F44236F3AC.png" width="421" height="227" style="width:11.15cm;height:6.003cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000057D000002F44236F3AC.png" /></p>
+<p><img src="images/100000000000072A000002AC435E99B4.png" width="551" height="206" style="width:14.589cm;height:5.44cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000072A000002AC435E99B4.png" /></p>
+<ul>
+  <li>після завершення роботи майстра створення за допомогою <b>[Save] </b>створюється таблиця <b>[tbtranches] [52-53]</b>;
+  </li>
+</ul>
+
+<p>Нам потрібно вказати SGBD, що він повинен самостійно генерувати первинний ключ <strong>[id]</strong> під час вставки рядка в таблицю:</p>
+<p><img src="images/1000000000000652000002E49E6050ED.png" width="485" height="222" style="width:12.839cm;height:5.87cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000652000002E49E6050ED.png" /></p>
+<ul>
+  <li>у <b>[56] </b>ми отримуємо доступ до властивостей первинного ключа <b>[id]</b>;
+  </li>
+  <li>у <b>[59] </b>вказується, що стовпець має тип <b>[Identity]</b>. Це призведе до того, що SGBD буде генерувати значення первинного ключа;
+  </li>
+</ul>
+
+<p><img src="images/10000000000003E00000015718B80DB0.png" width="297" height="103" style="width:7.87cm;height:2.722cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003E00000015718B80DB0.png" /></p>
+<ul>
+  <li>у <b>[62] </b>— код SQL, згенерований для цієї операції;
+  </li>
+</ul>
+
+<p>Таблиця <strong>[tbtranches]</strong> тепер готова.</p>
+<p>Повторюємо ті самі операції, щоб створити таблицю <strong>[tbconstantes]</strong>. Вказуємо результат, який потрібно отримати:</p>
+<p><img src="images/1000000000000679000003877ED3FC08.png" width="497" height="271" style="width:13.152cm;height:7.17cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000679000003877ED3FC08.png" /></p>
+<p><img src="images/100000000000068D00000522254023EE.png" width="503" height="394" style="width:13.31cm;height:10.432cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000068D00000522254023EE.png" /></p>
+<p><img src="images/100000000000064F00000379713C3E1E.png" width="485" height="267" style="width:12.822cm;height:7.063cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000064F00000379713C3E1E.png" /></p>
+<p>База даних <strong>[dbimpots-2019]</strong> тепер готова. Зараз ми заповнимо її даними.</p>
+<p>Як ми вже робили з MySQL, можна експортувати базу даних <strong>[dbimpots-2019]</strong> у файл SQL. Потім цей файл SQL можна імпортувати, щоб відновити базу даних у разі її втрати або пошкодження. Тут ми експортуємо лише структуру бази даних, а не її дані:</p>
+<p><img src="images/1000000000000797000002EF9E7E56EE.png" width="583" height="225" style="width:15.422cm;height:5.96cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000797000002EF9E7E56EE.png" /></p>
+<p><img src="images/10000000000004AF000001CF3AA4160E.png" width="360" height="139" style="width:9.52cm;height:3.671cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004AF000001CF3AA4160E.png" /></p>
+<p>Створений файл має такий вигляд:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- злиття бази даних PostgreSQL</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Злито з версії бази даних 11.2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Злито за допомогою pg_dump версії 11.2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Запущено 04.07.2019 о 08:20:31</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> statement_timeout = 0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> lock_timeout = 0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> idle_in_transaction_session_timeout = 0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> client_encoding = <span style="color:#4169e1">&#x27;UTF8&#x27;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> standard_conforming_strings = on;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SELECT</span> pg_catalog.set_config(<span style="color:#4169e1">&#x27;search_path&#x27;</span>, <span style="color:#4169e1">&#x27;&#x27;</span>, false);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> check_function_bodies = false;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> client_min_messages = warning;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> row_security = off;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> default_tablespace = <span style="color:#4169e1">&#x27;&#x27;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">SET</span> default_with_oids = false;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Запис TOC № 198 (клас 1259 OID 16408)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Ім&#x27;я: tbconstantes; Тип: TABLE; Схема: public; Власник: postgres</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">CREATE</span> <span style="font-weight:bold;color:#555555">TABLE</span> public.tbconstantes (</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    plafond_qf_demi_part <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    id </span>integer<span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">NOT</span><span style="color:#000000"> </span>NULL<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    plafond_revenus_celibataire_pour_reduction <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    plafond_revenus_couple_pour_reduction <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    valeur_reduc_demi_part <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    plafond_decote_celibataire <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    plafond_decote_couple <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    plafond_impot_celibataire_pour_decote <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    plafond_impot_couple_pour_decote <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    abattement_dix_pourcent_max <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    abattement_dix_pourcent_min <span style="color:#800000">double</span> <span style="color:#800000">precision</span> <span style="font-weight:bold;color:#7f0055">NOT</span> <span style="color:#800000">NULL</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">ALTER</span> <span style="font-weight:bold;color:#555555">TABLE</span> public.tbconstantes OWNER TO postgres;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- TOC запис 199 (клас 1259 OID 16411)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Ім&#x27;я: tbconstantes_id_seq; Тип: SEQUENCE; Схема: public; Власник: postgres</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">ALTER</span> <span style="font-weight:bold;color:#555555">TABLE</span> public.tbconstantes <span style="font-weight:bold;color:#7f0055">ALTER</span> COLUMN id <span style="font-weight:bold;color:#7f0055">ADD</span> GENERATED ALWAYS <span style="font-weight:bold;color:#7f0055">AS</span> IDENTITY (</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    SEQUENCE NAME public.tbconstantes_id_seq</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">START</span> WITH 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    INCREMENT <span style="font-weight:bold;color:#800000">BY</span> 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    NO MINVALUE</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    NO MAXVALUE</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    CACHE 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Запис TOC № 196 (клас 1259 OID 16399)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Назва: tbtranches; Тип: TABLE; Схема: public; Власник: admimpots</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">CREATE</span> <span style="font-weight:bold;color:#555555">TABLE</span> public.tbtranches (</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    limites </span>double<span style="color:#000000"> </span>precision<span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">NOT</span><span style="color:#000000"> </span>NULL<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    id </span>integer<span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">NOT</span><span style="color:#000000"> </span>NULL<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    coeffr </span>double<span style="color:#000000"> </span>precision<span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">NOT</span><span style="color:#000000"> </span>NULL<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    coeffn </span>double<span style="color:#000000"> </span>precision<span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">NOT</span><span style="color:#000000"> </span>NULL</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">ALTER</span> <span style="font-weight:bold;color:#555555">TABLE</span> public.tbtranches OWNER TO admimpots;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- TOC запис 197 (клас 1259 OID 16404)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Назва: tbimpots_id_seq; Тип: SEQUENCE; Схема: public; Власник: admimpots</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">ALTER</span> <span style="font-weight:bold;color:#555555">TABLE</span> public.tbtranches <span style="font-weight:bold;color:#7f0055">ALTER</span> COLUMN id <span style="font-weight:bold;color:#7f0055">ADD</span> GENERATED ALWAYS <span style="font-weight:bold;color:#7f0055">AS</span> IDENTITY (</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    SEQUENCE NAME public.tbimpots_id_seq</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">START</span> WITH 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    INCREMENT <span style="font-weight:bold;color:#800000">BY</span> 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    NO MINVALUE</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    NO MAXVALUE</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    CACHE 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- запис TOC № 2694 (клас 2606 OID 16429)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Ім&#x27;я: tbconstantes tbconstantes_pkey; Тип: CONSTRAINT; Схема: public; Власник: postgres</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">ALTER</span> <span style="font-weight:bold;color:#555555">TABLE</span> ONLY public.tbconstantes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">ADD</span> <span style="font-weight:bold;color:#555555">CONSTRAINT</span> tbconstantes_pkey <span style="font-weight:bold;color:#555555">PRIMARY</span> <span style="font-weight:bold;color:#555555">KEY</span> (id);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- запис TOC № 2692 (клас 2606 OID 16403)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Ім&#x27;я: tbtranches tbimpots_pkey; Тип: CONSTRAINT; Схема: public; Власник: admimpots</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">ALTER</span> <span style="font-weight:bold;color:#555555">TABLE</span> ONLY public.tbtranches</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">ADD</span> <span style="font-weight:bold;color:#555555">CONSTRAINT</span> tbimpots_pkey <span style="font-weight:bold;color:#555555">PRIMARY</span> <span style="font-weight:bold;color:#555555">KEY</span> (id);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Запис TOC № 2821 (клас 0 OID 0)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Залежності: 198</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Назва: TABLE tbconstantes; Тип: ACL; Схема: public; Власник: postgres</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">GRANT ALL <span style="font-weight:bold;color:#7f0055">ON</span> <span style="font-weight:bold;color:#555555">TABLE</span> public.tbconstantes TO admimpots;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Завершено 04.07.2019 о 08:20:32</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Зливання бази даних PostgreSQL завершено</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
+</code></pre></div>
+
+<p><span id="refheadingtoc341911203525481" name="refheadingtoc341911203525481" class="odt-bookmark-anchor"></span>
+<span id="toc42689969" name="toc42689969" class="odt-bookmark-anchor"></span>
+<span id="toc42690355" name="toc42690355" class="odt-bookmark-anchor"></span>
+<span id="toc42690741" name="toc42690741" class="odt-bookmark-anchor"></span>
+<span id="remplissagedela" name="remplissagedela" class="odt-bookmark-anchor"></span></p>
+<h2 id="144-tbtranches">14.4. <span style="color: #4f81bd"><strong>Заповнення таблиці</strong> [tbtranches]</span></h2>
+<p>Ми вже виконували цю роботу з файлами SGBD та MySQL у розділі <a href="praktichne-zavdannia----versiia-5.html#remplissagedebase"><u><span style="color: #0563c1">«Посилання</span></u></a>». Нам залишається лише змінити файл <strong>[database.json],</strong> який описує базу даних:</p>
+<p><img src="images/100000000000034C000001212ADD794F.png" width="296" height="101" style="width:7.819cm;height:2.679cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000034C000001212ADD794F.png" /></p>
+<p>Файл <strong>[database.json]</strong> набуває такого вигляду:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;dsn&quot;</span>: &quot;<span style="background-color:#ffff00">pgsql</span>:host=localhost;dbname=dbimpots-2019&quot;,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;id&quot;</span>: <span style="font-style:italic">&quot;admimpots&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;pwd&quot;</span>: <span style="font-style:italic">&quot;mdpimpots&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;tableTranches&quot;</span>: <span style="font-style:italic">&quot;</span><span style="font-style:italic;background-color:#ffff00">public.tbtranches</span><span style="font-style:italic">&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colLimites&quot;: <span style="font-style:italic;color:#2a00ff">&quot;limites&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colCoeffR&quot;: <span style="font-style:italic;color:#2a00ff">&quot;coeffr&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colCoeffN&quot;: <span style="font-style:italic;color:#2a00ff">&quot;coeffn&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;tableConstantes&quot;</span>: <span style="font-style:italic">&quot;</span><span style="font-style:italic;background-color:#ffff00">public.tbconstantes</span><span style="font-style:italic">&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colPlafondQfDemiPart&quot;: <span style="font-style:italic;color:#2a00ff">&quot;plafond_qf_demi_part&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;colPlafondRevenusCelibatairePourReduction&quot;</span>: <span style="font-style:italic">&quot;plafond_revenus_celibataire_pour_reduction&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;colPlafondRevenusCouplePourReduction&quot;</span>: <span style="font-style:italic">&quot;plafond_revenus_couple_pour_reduction&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colValeurReducDemiPart&quot;: <span style="font-style:italic;color:#2a00ff">&quot;valeur_reduc_demi_part&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colPlafondDecoteCelibataire&quot;: <span style="font-style:italic;color:#2a00ff">&quot;plafond_decote_celibataire&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colPlafondDecoteCouple&quot;: <span style="font-style:italic;color:#2a00ff">&quot;plafond_decote_couple&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;colPlafondImpotCelibatairePourDecote&quot;</span>: <span style="font-style:italic">&quot;plafond_impot_celibataire_pour_decote&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">&quot;colPlafondImpotCouplePourDecote&quot;</span>: <span style="font-style:italic">&quot;plafond_impot_couple_pour_decote&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colAbattementDixPourcentMax&quot;: <span style="font-style:italic;color:#2a00ff">&quot;abattement_dix_pourcent_max&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;colAbattementDixPourcentMin&quot;: <span style="font-style:italic;color:#2a00ff">&quot;abattement_dix_pourcent_min&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>рядок 2: DSN змінився, <b>[pgsql] </b>вказує, що ми маємо справу з SGBD Postgres;
+  </li>
+  <li><span style="color: #000000">рядки 5 та 9: перед назвами таблиць додано назву схеми, до якої вони належать — </span><b><span style="color: #000000">[public]</span></b><span style="color: #000000">. Це не було обов’язковим, оскільки </span><b><span style="color: #000000">[public] </span></b><span style="color: #000000">є схемою, що використовується за замовчуванням, коли в назві таблиці не вказано жодної схеми;</span>
+  </li>
+  <li>рядки 6–8, 10–19: назви стовпців змінено;
+  </li>
+</ul>
+
+<p>Скрипт <strong>[MainTransferAdminDataFromJsonFile2PostgresDatabase.php]</strong> для заповнення бази даних <strong>[dbimpots-2019]</strong> має такий вигляд:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// суворе дотримання оголошених типів параметрів функцій</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">declare </span><span style="color:#000000">(strict_types=1);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// простір імен</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span><span style="color:#000000">Application;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// обробка помилок за допомогою PHP</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// ini_set(&quot;display_errors&quot;, &quot;0&quot;);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// включення інтерфейсу та класів</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/BaseEntity.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/TaxAdminData.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/TaxPayerData.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/Database.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/ExceptionImpots.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Utilities/Utilitaires.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Dao/InterfaceDao.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Dao/TraitDao.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Dao/InterfaceDao4TransferAdminData2Database.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Dao/DaoTransferAdminDataFromJsonFile2Database.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">//</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// визначення констант</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">DATABASE_CONFIG_FILENAME</span><span style="color:#000000"> = </span><span style="color:#0000c0">&quot;../Data/database.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">TAXADMINDATA_FILENAME</span><span style="color:#000000"> = </span><span style="color:#0000c0">&quot;../Data/taxadmindata.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">//</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// створення шару [dao]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  $dao = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#005032">DaoTransferAdminDataFromJsonFile2Database</span><span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">DATABASE_CONFIG_FILENAME</span><span style="color:#000000">, </span><span style="font-style:italic;color:#0000c0">TAXADMINDATA_FILENAME</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// перенесення даних у базу</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  $dao-&gt;transferAdminData2Database();</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">} </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(</span><span style="color:#005032">ExceptionImpots</span><span style="color:#000000"> $ex) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// виводиться повідомлення про помилку</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">print </span><span style="color:#0000c0">&quot;L&#x27;erreur suivante s&#x27;est produite : &quot; </span><span style="color:#000000">. </span><span style="font-style:italic;color:#000000">utf8_encode</span><span style="color:#000000">($ex-&gt;getMessage()) . </span><span style="color:#0000c0">&quot;\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">}</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// кінець</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">print </span><span style="color:#0000c0">&quot;Terminé\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">exit</span><span style="color:#000000">;</span></span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Коментарі</span></strong></p>
+<p><span style="color: #000000">Змінюються лише рядки 12–21, які завантажують файли, необхідні для виконання програми. Вони змінюються, оскільки змінюється значення </span><strong><span style="color: #000000">[__DIR__]</span></strong><span style="color: #000000">: тепер воно вказує на папку </span><strong><span style="color: #000000">[version-07/Main]</span></strong><span style="color: #000000">.</span></p>
+<p><span style="color: #000000">При виконанні цього скрипта в таблиці </span><strong><span style="color: #000000">[tbtranches]</span></strong><span style="color: #000000"> отримуємо такий результат:</span></p>
+<p><img src="images/1000000000000775000002B0FE71B410.png" width="573" height="206" style="width:15.152cm;height:5.459cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000775000002B0FE71B410.png" /></p>
+<ul>
+  <li><span style="color: #000000">клацніть правою кнопкою миші на </span><b><span style="color: #000000">[1]</span></b><span style="color: #000000">, а потім на </span><b><span style="color: #000000">[2-3]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">у </span><b><span style="color: #000000">[4] </span></b><span style="color: #000000">дійсно містяться дані про податкові шкали;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Повторіть те саме для таблиці констант </span><strong><span style="color: #000000">[tbconstantes]</span></strong><span style="color: #000000">:</span></p>
+<p><img src="images/100000000000066700000204B8506A3C.png" width="492" height="155" style="width:13.01cm;height:4.099cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000066700000204B8506A3C.png" /></p>
+<p><img src="images/100000000000063C00000201376D4538.png" width="479" height="154" style="width:12.672cm;height:4.069cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000063C00000201376D4538.png" /></p>
+<p><img src="images/1000000000000690000001FFF7A56810.png" width="504" height="153" style="width:13.34cm;height:4.06cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000690000001FFF7A56810.png" /></p>
+<p><span style="color: #000000">Слід зазначити, що для виконання скрипта додаток Laragon не повинен бути активним: не потрібні ані сервер Apache, ані SGBD та MySQL. Потрібен лише SGBD PostgreSQL, для якого запущено службу Windows.</span></p>
+<p><span id="refheadingtoc900803955410047" name="refheadingtoc900803955410047" class="odt-bookmark-anchor"></span>
+<span id="toc42689970" name="toc42689970" class="odt-bookmark-anchor"></span>
+<span id="toc42690356" name="toc42690356" class="odt-bookmark-anchor"></span>
+<span id="toc42690742" name="toc42690742" class="odt-bookmark-anchor"></span>
+<span id="calculdelimpot1" name="calculdelimpot1" class="odt-bookmark-anchor"></span></p>
+<h2 id="145">14.5. <span style="color: #4f81bd">Розрахунок податку</span></h2>
+<p><img src="images/10000000000006AF00000194B78C4923.png" width="513" height="121" style="width:13.58cm;height:3.21cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006AF00000194B78C4923.png" /></p>
+<p><span style="color: #000000">Шари </span><strong><span style="color: #000000">[dao] </span></strong><span style="color: #000000">(3) та </span><strong><span style="color: #000000">[métier] </span></strong><span style="color: #000000">(2) вже написано. Ми вже написали головний скрипт для SGBD та MySQL у розділі </span><a href="praktichne-zavdannia----versiia-5.html#calculdelimpot"><u><span style="color: #0563c1">«Посилання</span></u></a><span style="color: #000000">». Нам залишається лише взяти скрипт </span><strong><span style="color: #000000">[MainCalculateImpotsWithTaxAdminDataInMySQLDatabase.php] </span></strong><span style="color: #000000">і адаптувати його до SGBD та PostgreSQL. Тепер він називається </span><strong><span style="color: #000000">[MainCalculateImpotsWithTaxAdminDataInPostgresDatabase.php]</span></strong><span style="color: #000000">:</span></p>
+<p><img src="images/100000000000034C000001216153822E.png" width="296" height="101" style="width:7.819cm;height:2.679cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000034C000001216153822E.png" /></p>
+<p><span style="color: #000000">Скрипт </span><strong><span style="color: #000000">[MainCalculateImpotsWithTaxAdminDataInPostgresDatabase.php] </span></strong><span style="color: #000000">має такий вигляд:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// суворе дотримання оголошених типів параметрів функцій</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">declare </span><span style="color:#000000">(strict_types=1);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// простір імен</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span><span style="color:#000000">Application;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// обробка помилок за допомогою PHP</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">//ini_set(&quot;display_errors&quot;, &quot;0&quot;);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// включення інтерфейсів та класів</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/BaseEntity.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/TaxAdminData.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/TaxPayerData.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/Database.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Entities/ExceptionImpots.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Utilities/Utilitaires.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Dao/InterfaceDao.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Dao/TraitDao.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Dao/DaoImpotsWithTaxAdminDataInDatabase.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Métier/InterfaceMetier.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">__DIR__</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../../version-05/Métier/Metier.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">//</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// визначення констант</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">DATABASE_CONFIG_FILENAME</span><span style="color:#000000"> = </span><span style="color:#0000c0">&quot;../Data/database.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">TAXADMINDATA_FILENAME</span><span style="color:#000000"> = </span><span style="color:#0000c0">&quot;../Data/taxadmindata.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">RESULTS_FILENAME</span><span style="color:#000000"> = </span><span style="color:#0000c0">&quot;../Data/resultats.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">ERRORS_FILENAME</span><span style="color:#000000"> = </span><span style="color:#0000c0">&quot;../Data/errors.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">TAXPAYERSDATA_FILENAME</span><span style="color:#000000"> = </span><span style="color:#0000c0">&quot;../Data/taxpayersdata.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// створення шару [dao]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  $dao = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#005032">DaoImpotsWithTaxAdminDataInDatabase</span><span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">DATABASE_CONFIG_FILENAME</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// створення шару [métier]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  $métier = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#005032">Metier</span><span style="color:#000000">($dao);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// розрахунок податків у пакетному режимі</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  $métier-&gt;executeBatchImpots(</span><span style="font-style:italic;color:#0000c0">TAXPAYERSDATA_FILENAME</span><span style="color:#000000">, </span><span style="font-style:italic;color:#0000c0">RESULTS_FILENAME</span><span style="color:#000000">, </span><span style="font-style:italic;color:#0000c0">ERRORS_FILENAME</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">} </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(</span><span style="color:#005032">ExceptionImpots</span><span style="color:#000000"> $ex) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// виведення повідомлення про помилку</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">print </span><span style="color:#0000c0">&quot;Une erreur s&#x27;est produite : &quot; </span><span style="color:#000000">. </span><span style="font-style:italic;color:#000000">utf8_encode</span><span style="color:#000000">($ex-&gt;getMessage()) . </span><span style="color:#0000c0">&quot;\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">}</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// кінець</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">print </span><span style="color:#0000c0">&quot;Terminé\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">exit</span><span style="color:#000000">;</span></span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Коментарі</span></strong></p>
+<p><span style="color: #000000">Змінюються лише рядки 12–22, які завантажують файли, необхідні для виконання програми. Вони змінюються, оскільки змінюється значення </span><strong><span style="color: #000000">[__DIR__]</span></strong><span style="color: #000000">: тепер воно вказує на папку </span><strong><span style="color: #000000">[version-07/Main]</span></strong><span style="color: #000000">.</span></p>
+<p><strong><span style="color: #000000">Результати виконання</span></strong></p>
+<p><span style="color: #000000">Такі самі, як і в попередніх версіях.</span></p>
+<p><span id="toc42690357" name="toc42690357" class="odt-bookmark-anchor"></span>
+<span id="toc42690743" name="toc42690743" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185667971629160" name="refheadingtoc185667971629160" class="odt-bookmark-anchor"></span>
+<span id="toc42689971" name="toc42689971" class="odt-bookmark-anchor"></span></p>
+<h2 id="146-codeception">14.6. <span style="color: #4f81bd"><strong>Тестування</strong> [Codeception]</span></h2>
+<p><span style="color: #000000">Як і у попередніх версіях, ми перевіряємо цю версію за допомогою тестів </span><strong><span style="color: #000000">[Codeception]</span></strong><span style="color: #000000">:</span></p>
+<p><img src="images/10000000000001AC0000020FC3FE17BA.png" width="150" height="184" style="width:3.962cm;height:4.881cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001AC0000020FC3FE17BA.png" /></p>
+<p><span id="toc42690358" name="toc42690358" class="odt-bookmark-anchor"></span>
+<span id="toc42690744" name="toc42690744" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185669971629160" name="refheadingtoc185669971629160" class="odt-bookmark-anchor"></span>
+<span id="toc42689972" name="toc42689972" class="odt-bookmark-anchor"></span></p>
+<h3 id="1461-dao">14.6.1. <span style="color: #4f81bd"><strong>Тест шару</strong> [dao]</span></h3>
+<p><span style="color: #000000">Тест </span><strong><span style="color: #000000">[DaoTest.php] </span></strong><span style="color: #000000">виглядає наступним чином:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// суворе дотримання оголошених типів параметрів функцій</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">declare </span><span style="color:#000000">(strict_types=1);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// простір імен</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span><span style="color:#000000">Application;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// кореневі каталоги</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">define</span><span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">&quot;ROOT&quot;</span><span style="color:#000000">, </span><span style="color:#0000c0">&quot;C:/Data/st-2019/dev/php7/poly/scripts-console/impots/version-06&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">define</span><span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">&quot;VENDOR&quot;</span><span style="color:#000000">, </span><span style="color:#0000c0">&quot;C:/myprograms/laragon-lite/www/vendor&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// включення інтерфейсів та класів</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/BaseEntity.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/TaxAdminData.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/TaxPayerData.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/Database.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/ExceptionImpots.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Utilities/Utilitaires.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Dao/InterfaceDao.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Dao/TraitDao.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Dao/DaoImpotsWithTaxAdminDataInDatabase.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// сторонні бібліотеки</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">VENDOR</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/autoload.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// визначення констант</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">DATABASE_CONFIG_FILENAME</span><span style="color:#000000"> = </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> .</span><span style="color:#0000c0">&quot;../Data/database.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#005032">DaoTest</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">\Codeception\Test\</span><span style="color:#005032">Unit</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// TaxAdminData</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span><span style="color:#0000c0">$taxAdminData</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000"> __construct() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">parent</span><span style="color:#000000">::</span><span style="font-style:italic;color:#000000">__construct</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// створення шару [dao]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    $dao = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#005032">DaoImpotsWithTaxAdminDataInDatabase</span><span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">DATABASE_CONFIG_FILENAME</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    $this-&gt;</span><span style="color:#0000c0">taxAdminData</span><span style="color:#000000"> = $dao-&gt;getTaxAdminData();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// тестування</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000"> testTaxAdminData() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    …</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">}</span><span style="color:#000000"></span></span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Коментарі</span></strong></p>
+<ul>
+  <li><span style="color: #000000">рядки 9–28: визначення середовища тесту. Ми використовуємо те саме середовище, що й у головному скрипті </span><b><span style="color: #000000">[MainCalculateImpotsWithTaxAdminDataInPostgresDatabase]</span></b><span style="color: #000000">, описаному в розділі </span><a href="#calculdelimpot1"><u><span style="color: #0563c1">за посиланням</span></u></a><span style="color: #000000">, але без шару </span><b><span style="color: #000000">[métier]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">рядки 34–39: побудова шару </span><b><span style="color: #000000">[dao]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">рядок 38: атрибут </span><b><span style="color: #000000">[$this→taxAdminData] </span></b><span style="color: #000000">містить дані, що підлягають тестуванню;</span>
+  </li>
+  <li><span style="color: #000000">рядки 42–44: метод </span><b><span style="color: #000000">[testTaxAdminData] </span></b><span style="color: #000000">— це той, що описаний у розділі </span><a href="praktichne-zavdannia----versiia-4.html#testsdela"><u><span style="color: #0563c1">за посиланням</span></u></a><span style="color: #000000">;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Результати тестування такі:</span></p>
+<p><img src="images/100000000000060B0000015A4A8CF10A.png" width="542" height="121" style="width:14.332cm;height:3.2cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000060B0000015A4A8CF10A.png" /></p>
+<p><span id="toc42690359" name="toc42690359" class="odt-bookmark-anchor"></span>
+<span id="toc42690745" name="toc42690745" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185671971629160" name="refheadingtoc185671971629160" class="odt-bookmark-anchor"></span>
+<span id="toc42689973" name="toc42689973" class="odt-bookmark-anchor"></span></p>
+<h3 id="1462-metier">14.6.2. <span style="color: #4f81bd"><strong>Тестування шару</strong> [métier]</span></h3>
+<p><span style="color: #000000">Тест </span><strong><span style="color: #000000">[MetierTest.php] </span></strong><span style="color: #000000">виглядає так:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// суворе дотримання оголошених типів параметрів функцій</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">declare </span><span style="color:#000000">(strict_types=1);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// простір імен</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span><span style="color:#000000">Application;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// кореневі каталоги</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">define</span><span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">&quot;ROOT&quot;</span><span style="color:#000000">, </span><span style="color:#0000c0">&quot;C:/Data/st-2019/dev/php7/poly/scripts-console/impots/version-06&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">define</span><span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">&quot;VENDOR&quot;</span><span style="color:#000000">, </span><span style="color:#0000c0">&quot;C:/myprograms/laragon-lite/www/vendor&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// включення інтерфейсів та класів</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/BaseEntity.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/TaxAdminData.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/TaxPayerData.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/Database.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Entities/ExceptionImpots.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Utilities/Utilitaires.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Dao/InterfaceDao.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Dao/TraitDao.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Dao/DaoImpotsWithTaxAdminDataInDatabase.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Métier/InterfaceMetier.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/../version-05/Métier/Metier.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// сторонні бібліотеки</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic;color:#0000c0">VENDOR</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;/autoload.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#557f5f">// визначення констант</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">DATABASE_CONFIG_FILENAME</span><span style="color:#000000"> = </span><span style="font-style:italic;color:#0000c0">ROOT</span><span style="color:#000000"> . </span><span style="color:#0000c0">&quot;../Data/database.json&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#005032">MetierTest</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">\Codeception\Test\</span><span style="color:#005032">Unit</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// бізнес-шар</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span><span style="color:#0000c0">$métier</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000"> __construct() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">parent</span><span style="color:#000000">::</span><span style="font-style:italic;color:#000000">__construct</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// створення шару [dao]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    $dao = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#005032">DaoImpotsWithTaxAdminDataInDatabase</span><span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">DATABASE_CONFIG_FILENAME</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// створення шару [métier]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    $this-&gt;</span><span style="color:#0000c0">métier</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#005032">Metier</span><span style="color:#000000">($dao);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// тестування</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000"> test1() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    …</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">--------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000"> test11() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    …</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">}</span><span style="color:#000000"></span></span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Коментарі</span></strong></p>
+<ul>
+  <li><span style="color: #000000">рядки 9–28: визначення середовища тестування. Ми використовуємо те саме середовище, що й у головному скрипті </span><b><span style="color: #000000">[MainCalculateImpotsWithTaxAdminDataInPostgresDatabase], </span></b><span style="color: #000000">описаному в розділі </span><a href="#calculdelimpot1"><u><span style="color: #0563c1">«Посилання»</span></u></a><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">рядки 34–40: побудова шарів </span><b><span style="color: #000000">[dao] </span></b><span style="color: #000000">та </span><b><span style="color: #000000">[métier]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">рядок 39: атрибут </span><b><span style="color: #000000">[$this→métier] </span></b><span style="color: #000000">посилається на шар </span><b><span style="color: #000000">[métier]</span></b>
+  </li>
+  <li><span style="color: #000000">рядки 43–49: методи </span><b><span style="color: #000000">[test1, test2…, test11] </span></b><span style="color: #000000">— це ті, що описані в розділі </span><a href="praktichne-zavdannia----versiia-4.html#testsdela1"><u><span style="color: #0563c1">«посилання»</span></u></a><span style="color: #000000">;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Результати тесту такі:</span></p>
+<p><img src="images/100000000000062100000189747666A0.png" width="549" height="138" style="width:14.529cm;height:3.641cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000062100000189747666A0.png" /></p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Цей навчальний курс, написаний <strong>Сержем Тахе</strong>, надається громадськості на умовах
+        <em>Creative Commons «Вказання авторства — Не для комерційного використання —
+        Поширення на тих самих умовах 3.0 без змін</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
